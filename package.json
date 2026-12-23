@@ -12,6 +12,8 @@
     "smoke:mcp": "tsx scripts/mcp-smoke.ts",
     "demo:seed": "tsx scripts/create-demo-game.ts",
     "referee": "tsx scripts/window-referee.ts",
+    "voyage": "tsx scripts/voyage.ts",
+    "seat": "node scripts/voyage-seat.mjs",
     "stdio": "tsx src/mcp-server.ts",
     "web": "tsx src/authoritative-server.ts",
     "cloud:dev": "wrangler dev --config cloud/wrangler.jsonc",
