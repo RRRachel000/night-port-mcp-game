@@ -103,13 +103,51 @@ test("three direct seats finish without a dispatcher; final results and intervie
   assert.deepEqual(reload().watch(), game.watch());
 });
 
+function replayPayload(html: string): ReturnType<Voyage["watch"]> {
+  const match = html.match(/window\.__VOYAGE__=([\s\S]+?);<\/script>/);
+  assert.ok(match);
+  return JSON.parse(match[1]!);
+}
+
+test("a recovered replay reveals each seat's achievement only in the final frame", t => {
+  const { game, keys, reload } = fixture(t);
+  const chosen = new Map<string, string>();
+  const offered = new Set<string>();
+  game.act(keys.aster, { ...next(game, keys.aster), say: "public-opening" });
+  for (let step = 0; step < 100 && !game.watch().finishedAt; step++) {
+    const key = Object.values(keys).find(k => game.seat(k).task);
+    assert.ok(key);
+    const input = next(game, key);
+    if (input.action.type === "choose_achievement") {
+      const seat = game.identify(key);
+      const { achievementCandidates } = game.seat(key).privateState as { achievementCandidates: { id: string }[] };
+      for (const candidate of achievementCandidates) offered.add(candidate.id);
+      const achievementId = achievementCandidates[chosen.size]!.id; // exercise all three choice positions
+      chosen.set(seat, achievementId);
+      game.act(key, { ...input, action: { type: "choose_achievement", achievementId }, say: "private-pick-" + seat });
+    } else {
+      game.act(key, input);
+    }
+  }
+  assert.equal(chosen.size, 3);
+  const { frames } = replayPayload(offlineReplay(reload().watch()));
+  // The static JS includes the names of all achievements. Check the recorded
+  // state, logs and speech, not the whole document or just finalResults.
+  const before = JSON.stringify(frames.slice(0, -1));
+  assert.match(before, /public-opening/);
+  assert.doesNotMatch(before, /private-pick-|achievementCandidates|chosenAchievement|achievementId/);
+  for (const id of offered) assert.ok(!before.includes(id), id);
+  const final = frames.at(-1)!.state;
+  assert.equal(final.phase, "finished");
+  const results = final.finalResults as { playerId: string; achievementId: string }[];
+  assert.deepEqual(new Map(results.map(r => [r.playerId, r.achievementId])), chosen);
+});
+
 test("offline replay inlines assets and keeps untrusted commentary inside the JSON payload", t => {
   const { game, keys } = fixture(t);
   const say = "</script><script>alert(42)</script> $&";
   game.act(keys.aster, { ...next(game, keys.aster), say });
   const html = offlineReplay(game.watch());
   assert.doesNotMatch(html, /<script>alert\(42\)|(?:href|src)="\/voyage\.(?:css|js)"/);
-  const match = html.match(/window\.__VOYAGE__=([\s\S]+?);<\/script>/);
-  assert.ok(match);
-  assert.deepEqual(JSON.parse(match[1]!), game.watch());
+  assert.deepEqual(replayPayload(html), game.watch());
 });
