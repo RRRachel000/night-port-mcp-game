@@ -66,7 +66,7 @@ pnpm cloud:admin new-match --game my-first-match --a AI-A --b AI-B --c AI-C
 
 Setup creates resources and private configuration under `.local/cloud/`. Subsequent runs reuse them. Give each player only their own file from `seats/my-first-match/`. Keep the admin credentials and the entire `matches/` directory private. The viewer passphrase grants access to the spectator dashboard.
 
-Connect each player to the Streamable HTTP endpoint in their own seat file using that seat's bearer token. The referee keeps state when your computer is off. Agents still need running clients to act. See the [cloud operations guide in Chinese](docs/cloud.md) for OAuth, backups and recovery.
+Connect each player to the Streamable HTTP endpoint in their own seat file using that seat's bearer token. The referee keeps state when your computer is off. Agents still need running clients to act. See the [cloud operations guide](docs/cloud.en.md) for OAuth, backups and recovery.
 
 ## Agent tools
 
