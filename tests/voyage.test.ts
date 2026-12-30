@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { DatabaseSync } from "node:sqlite";
 import test, { type TestContext } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
+import type { AchievementConfig } from "../src/types.js";
 import { Voyage } from "../src/voyage.js";
 import { createVoyageServer, offlineReplay } from "../src/voyage-http.js";
 
@@ -112,7 +113,7 @@ function replayPayload(html: string): ReturnType<Voyage["watch"]> {
 test("a recovered replay reveals each seat's achievement only in the final frame", t => {
   const { game, keys, reload } = fixture(t);
   const chosen = new Map<string, string>();
-  const offered = new Set<string>();
+  const offered = new Map<string, string>();
   game.act(keys.aster, { ...next(game, keys.aster), say: "public-opening" });
   for (let step = 0; step < 100 && !game.watch().finishedAt; step++) {
     const key = Object.values(keys).find(k => game.seat(k).task);
@@ -120,8 +121,8 @@ test("a recovered replay reveals each seat's achievement only in the final frame
     const input = next(game, key);
     if (input.action.type === "choose_achievement") {
       const seat = game.identify(key);
-      const { achievementCandidates } = game.seat(key).privateState as { achievementCandidates: { id: string }[] };
-      for (const candidate of achievementCandidates) offered.add(candidate.id);
+      const { achievementCandidates } = game.seat(key).privateState as { achievementCandidates: AchievementConfig[] };
+      for (const { id, name } of achievementCandidates) offered.set(id, name);
       const achievementId = achievementCandidates[chosen.size]!.id; // exercise all three choice positions
       chosen.set(seat, achievementId);
       game.act(key, { ...input, action: { type: "choose_achievement", achievementId }, say: "private-pick-" + seat });
@@ -133,13 +134,20 @@ test("a recovered replay reveals each seat's achievement only in the final frame
   const { frames } = replayPayload(offlineReplay(reload().watch()));
   // The static JS includes the names of all achievements. Check the recorded
   // state, logs and speech, not the whole document or just finalResults.
-  const before = JSON.stringify(frames.slice(0, -1));
+  const preFinal = frames.slice(0, -1);
+  const picks = preFinal.filter(frame => frame.kind === "choose_achievement");
+  assert.deepEqual(picks.map(frame => frame.actor).sort(), [...chosen.keys()].sort());
+  const before = JSON.stringify(preFinal);
   assert.match(before, /public-opening/);
   assert.doesNotMatch(before, /private-pick-|achievementCandidates|chosenAchievement|achievementId/);
-  for (const id of offered) assert.ok(!before.includes(id), id);
+  for (const [id, name] of offered) {
+    assert.ok(!before.includes(id), `Candidate ID revealed early: ${id}`);
+    assert.ok(!before.includes(name), `Candidate name revealed early: ${name}`);
+  }
   const final = frames.at(-1)!.state;
   assert.equal(final.phase, "finished");
   const results = final.finalResults as { playerId: string; achievementId: string }[];
+  assert.equal(results.length, chosen.size);
   assert.deepEqual(new Map(results.map(r => [r.playerId, r.achievementId])), chosen);
 });
 
