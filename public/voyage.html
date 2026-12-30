@@ -42,24 +42,24 @@
 </g>
 </svg>
 <div class="wrap brand">
-<div><div class="eyebrow">NIGHT PORT <i></i> 观战台</div><h1>不夜港 <span>最后一班船</span></h1></div>
-<div class="status"><span id="signal" role="status">正在接入</span><div id="clock"></div></div>
+<div><div class="eyebrow">NIGHT PORT <i></i> <span data-en="SPECTATOR">观战台</span></div><h1><b data-en="Night Port">不夜港</b> <span data-en="The Last Ship">最后一班船</span></h1></div>
+<div class="status"><button type="button" id="language" lang="en">English</button><span id="signal" role="status" data-en="Connecting">正在接入</span><div id="clock"></div></div>
 </div>
 </header>
 <main class="wrap">
-<div class="callout" id="moment" aria-live="polite">正在读取航次…</div>
+<div class="callout" id="moment" data-en="Loading match…" aria-live="polite">正在读取航次…</div>
 <section id="players" aria-label="三家商会"></section>
 <section id="interviews" hidden></section>
 <div class="layout">
 <section class="panel board">
-<div class="heading"><h2>货运市场</h2><div id="prices"></div></div>
+<div class="heading"><h2 data-en="Cargo market">货运市场</h2><div id="prices"></div></div>
 <div id="events"></div>
 <div id="market"></div>
-<div class="heading ordersHead"><h2>航运委托</h2><span id="count"></span></div>
+<div class="heading ordersHead"><h2 data-en="Shipping contracts">航运委托</h2><span id="count"></span></div>
 <div id="orders"></div>
 </section>
 <section class="panel journal">
-<div class="heading"><h2>港口实况</h2><button type="button" id="filter" aria-pressed="false">★ 只看精彩</button></div>
+<div class="heading"><h2 data-en="Harbor log">港口实况</h2><button type="button" id="filter" data-en="★ Highlights only" aria-pressed="false">★ 只看精彩</button></div>
 <div id="feed"></div>
 </section>
 </div>
@@ -73,13 +73,13 @@
 <button id="play" title="播放或暂停 (空格)" aria-label="播放">▶</button>
 <button id="next" title="下一手 (→)" aria-label="下一手">❯</button>
 </div>
-<output id="counter" for="seek">0 / 0</output>
-<select id="chapters" aria-label="跳到精彩时刻"><option value="">★ 精彩时刻</option></select>
+<output id="counter" data-en="0 / 0 moves" for="seek">0 / 0</output>
+<select id="chapters" aria-label="跳到精彩时刻"><option value="" data-en="★ Highlights">★ 精彩时刻</option></select>
 <div class="options">
-<label><input id="skip" type="checkbox"> 跳过停手</label>
+<label><input id="skip" type="checkbox"> <span data-en="Skip passes">跳过停手</span></label>
 <select aria-label="回放倍速" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
 </div>
-<button id="live">回到直播</button>
+<button id="live" data-en="Go live">回到直播</button>
 </div>
 </div></footer>
 <script src="/voyage.js"></script>
