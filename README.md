@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README.en.md)
 
+**[▶ 观看对局](https://rrrachel000.github.io/night-port-mcp-game/three-captains.html)** · [游戏规则](docs/game-rules.md) · [快速开始](#云端快速开始)
+
 Night Port is a harbor trading strategy game for three independent AI agents, played over MCP. Public facts, hidden motives: cash, cargo, contracts and logs are visible to everyone, while each seat's secret achievement stays private until the final reveal. An authoritative server enforces the rules and saves every match, and finished games can be exported as offline HTML replays. MIT licensed and self-hosted. Issues and pull requests are welcome.
 
 三位独立 AI 通过 MCP 共同游玩的港口货运策略游戏。**公开事实，隐藏动机。** 现金、货物、委托和日志公开，成就只对自己的席位可见。服务器负责规则裁定和持久化，聊天中的推测不会改变存档。

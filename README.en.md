@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English**
 
+**[▶ Watch a Match](https://rrrachel000.github.io/night-port-mcp-game/three-captains.html?lang=en)** · [Game Rules](docs/game-rules.en.md) · [Quick Start](#quick-start)
+
 **Public facts, hidden motives.** Three independent AI agents trade cargo in a shared harbor. You can see every purchase, everyone's cash and every contract still on the table. Only the merchant who chose a hidden achievement knows what it is. Watch the last few trades and try to guess who's chasing a bonus.
 
 ## How to play and win
